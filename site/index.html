@@ -3,105 +3,118 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#162033" />
-    <title>Animal Defense by enuf</title>
+    <meta name="theme-color" content="#f8f7f2" />
+    <title>enuf — A little play. A lot of joy.</title>
     <meta name="description" content="Meet Animal Defense, enuf’s mobile merge defense game in development for iOS and Android. Collect 32 animals, clear 45 story battles, and compete in weekly challenges." />
     <link rel="canonical" href="https://enuf.cloud/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://enuf.cloud/" />
-    <meta property="og:title" content="Animal Defense by enuf" />
+    <meta property="og:title" content="enuf — A little play. A lot of joy." />
     <meta property="og:description" content="Build a deck of animal heroes, merge them in battle, and take on the story and weekly challenges in Animal Defense." />
     <meta property="og:image" content="https://enuf.cloud/assets/animal-defense.png" />
     <meta property="og:image:alt" content="Goofy Chicken, Moonlight Wolf, and Yuzu Bath Capybara from Animal Defense" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/assets/manrope.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
     <script src="/main.js" defer></script>
   </head>
-  <body id="top">
+  <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="wordmark" href="#top" aria-label="enuf home">enuf</a>
-        <nav aria-label="Main navigation">
-          <a href="#games">Animal Defense</a>
-          <a href="#gameplay">Gameplay</a>
-          <a href="#studio">The studio</a>
-        </nav>
-      </div>
+    <header class="site-header wrap">
+      <a class="wordmark" href="#" aria-label="enuf home">enuf<span class="logo-dot" aria-hidden="true"></span></a>
+      <span class="header-note">Small screens. Big possibilities.</span>
+      <nav aria-label="Main navigation">
+        <a href="#studio">The studio</a>
+        <a href="#games">Animal Defense</a>
+      </nav>
     </header>
 
     <main id="main">
-      <section class="hero" id="games" aria-labelledby="hero-title">
-        <div class="wrap hero-layout">
-          <div class="hero-copy">
-            <h1 id="hero-title"><img src="/assets/animal-defense-title.png" alt="Animal Defense" width="650" height="472" /></h1>
-            <p class="hero-description">Build a deck, summon your animals, and merge matching units to hold off waves of enemies.</p>
-            <div class="hero-actions">
-              <a class="button button-gold" href="#gameplay">Explore the game</a>
-              <p class="platform">In development for<br />iOS &amp; Android</p>
-            </div>
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="tiny-dot" aria-hidden="true"></span> HELLO, WE’RE ENUF</p>
+          <h1 id="hero-title">A little play.<br /><span>A lot of joy.</span></h1>
+          <p class="hero-description">We’re a mobile game studio making little worlds<br class="desktop-break" /> you’ll want to spend a little more time in.</p>
+          <a class="text-link" href="#games">Meet our first game <span class="link-arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="Goofy Chicken, Moonlight Wolf, and Yuzu Bath Capybara from Animal Defense.">
+          <div class="art-orbit" aria-hidden="true"></div>
+          <svg class="sparkle sparkle-one" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M40 3C40 27 29 39 4 40C29 40 40 53 40 77C40 53 52 40 77 40C52 39 40 27 40 3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" /></svg>
+          <svg class="sparkle sparkle-two" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 2V38M2 20H38M7 7L33 33M7 33L33 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg>
+          <div class="character-card wolf-card" aria-hidden="true">
+            <img src="/assets/moonlight-wolf.png" alt="" width="480" height="480" />
+            <span class="character-caption">Moonlight Wolf</span>
           </div>
-          <div class="hero-art" role="img" aria-label="Yuzu Bath Capybara, Goofy Chicken, and Moonlight Wolf in a sunny yuzu orchard">
-            <img class="orchard" src="/assets/yuzu-orchard.jpg" alt="" width="945" height="1680" fetchpriority="high" />
-            <img class="hero-animal capybara" src="/assets/capybara.png" alt="" width="480" height="480" />
-            <img class="hero-animal wolf" src="/assets/moonlight-wolf.png" alt="" width="480" height="480" />
-            <img class="hero-animal chicken" src="/assets/chicken.png" alt="" width="365" height="480" />
+          <div class="character-card capybara-card" aria-hidden="true">
+            <img src="/assets/capybara.png" alt="" width="480" height="480" />
+            <span class="character-caption">Yuzu Bath Capybara</span>
+          </div>
+          <div class="character-card chicken-card" aria-hidden="true">
+            <img src="/assets/chicken.png" alt="" width="365" height="480" fetchpriority="high" />
+            <span class="character-caption">Goofy Chicken</span>
           </div>
         </div>
+        <div class="hero-bottom"><span>Made for your pocket. And your day.</span><a href="#studio" aria-label="Scroll to the studio"><svg width="18" height="22" viewBox="0 0 18 22" fill="none" aria-hidden="true"><path d="M9 1V20M2 13L9 20L16 13" stroke="currentColor" stroke-width="1.5" /></svg></a></div>
       </section>
 
-      <section class="gameplay" id="gameplay" aria-labelledby="gameplay-title">
-        <div class="wrap">
-          <h2 id="gameplay-title">Collect, merge, and defend</h2>
-          <ul class="features" role="list">
-            <li class="feature feature-roster">
-              <div class="feature-art roster-art" role="img" aria-label="Strawberry Axolotl, Raincoat Frog, and Star-Marked Manta Ray">
-                <img src="/assets/strawberry-axolotl.png" alt="" width="320" height="320" loading="lazy" />
-                <img src="/assets/raincoat-frog.png" alt="" width="320" height="320" loading="lazy" />
-                <img src="/assets/star-marked-manta-ray.png" alt="" width="320" height="320" loading="lazy" />
-              </div>
-              <div class="feature-copy">
-                <h3>32 animal heroes</h3>
-                <p>Upgrade animals with distinct skills and choose up to five for your deck. Try different lineups to discover team bonuses.</p>
-              </div>
-            </li>
-            <li class="feature feature-story">
-              <div class="feature-art">
-                <img class="arena-art" src="/assets/whispering-forest.jpg" alt="Whispering Forest arena framed by trees and vines" width="648" height="1152" loading="lazy" />
-              </div>
-              <div class="feature-copy">
-                <h3>45 story battles</h3>
-                <p>Defend nine stages from Whispering Forest to Crimson Abyss Gate. Face a boss at the end of each stage.</p>
-              </div>
-            </li>
-            <li class="feature feature-challenge">
-              <div class="feature-art">
-                <img class="arena-art" src="/assets/challenge-fortress.jpg" alt="Survival challenge arena inside a torchlit fortress" width="648" height="1152" loading="lazy" />
-              </div>
-              <div class="feature-copy">
-                <h3>Weekly challenges</h3>
-                <p>Survive wave after wave and post your best score. Earn rewards for taking part and for placing in the weekly top 10.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="studio wrap" id="studio" aria-labelledby="studio-title">
-        <img class="studio-icon" src="/assets/animal-defense.png" alt="" width="960" height="960" loading="lazy" />
+      <section class="studio wrap section-rule" id="studio" aria-labelledby="studio-title">
+        <p class="section-label"><span>01</span> THE STUDIO</p>
         <div class="studio-copy">
-          <h2 id="studio-title">Meet enuf</h2>
-          <p>We’re a mobile game studio making Animal Defense, our first game. We build around playful characters and the little decisions that make you want one more round.</p>
+          <h2 id="studio-title">Life has room for<br />a little more play.</h2>
+          <div class="studio-description">
+            <p>At enuf, we’re building mobile games around a simple idea: a few minutes of play can make an ordinary day a little brighter.</p>
+            <p>Playful characters. Satisfying little decisions. That “one more round” feeling. We’re bringing it all together, starting with our very first game.</p>
+          </div>
         </div>
+      </section>
+
+      <section class="games wrap section-rule" id="games" aria-labelledby="games-title">
+        <div class="section-heading">
+          <div><p class="section-label"><span>02</span> OUR FIRST GAME</p><h2 id="games-title">Our first little adventure.</h2></div>
+        </div>
+        <article class="game-panel" aria-labelledby="game-title">
+          <div class="game-copy">
+            <p class="status"><span aria-hidden="true"></span> In development</p>
+            <h3 id="game-title">Animal<br />Defense<span class="game-title-dot">.</span></h3>
+            <p class="game-tagline">Tiny animals. A wild defense.</p>
+            <p class="game-description">Build a deck of animal heroes, summon them into battle, and merge matching animals to make them stronger. Pick your positions and defend your base against waves of enemies.</p>
+            <p class="game-platforms">iOS &amp; Android</p>
+          </div>
+          <div class="game-art">
+            <div class="game-art-frame"><img src="/assets/animal-defense.png" alt="Goofy Chicken, Moonlight Wolf, and Yuzu Bath Capybara on green hills under a teal sky" width="960" height="960" loading="lazy" /></div>
+          </div>
+        </article>
+        <ul class="game-features" role="list">
+          <li>
+            <h3>32 animal heroes</h3>
+            <p>Collect and upgrade animals with distinct skills. Choose up to five for your deck and discover which combinations unlock bonuses.</p>
+          </li>
+          <li>
+            <h3>45 story battles</h3>
+            <p>Defend nine stages from Whispering Forest to the Crimson Abyss Gate. Each stage ends with a boss battle.</p>
+          </li>
+          <li>
+            <h3>Weekly challenges</h3>
+            <p>See how long you can survive, post your best score on the weekly leaderboard, and earn rewards for taking part and placing in the top 10.</p>
+          </li>
+        </ul>
       </section>
     </main>
 
     <footer class="site-footer" id="contact">
-      <div class="wrap footer-inner">
-        <small>© <span id="year">2026</span> enuf</small>
-        <a href="mailto:support@enuf.cloud">Contact us <span>support@enuf.cloud</span></a>
+      <div class="wrap">
+        <p class="section-label"><span>03</span> SAY HELLO</p>
+        <div class="contact-content">
+          <div><h2>Let’s talk play<span>.</span></h2><p>Questions, ideas, or just a hello?<br />We’d love to hear from you.</p></div>
+          <a class="contact-button" href="mailto:support@enuf.cloud"><span>Get in touch<small>support@enuf.cloud</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="footer-bottom">
+          <a class="wordmark" href="#" aria-label="enuf home">enuf<span class="logo-dot" aria-hidden="true"></span></a>
+          <span class="footer-tagline">A little play. A lot of joy.</span>
+          <small>© <span id="year">2026</span> enuf</small>
+        </div>
       </div>
     </footer>
   </body>
