@@ -42,6 +42,6 @@ Publishing directly from `main / (root)` renders the README because the actual h
 - `.openai/hosting.json`: Sites identity and static output configuration.
 - `.github/workflows/deploy-pages.yml`: Build and deploy `dist/` to GitHub Pages.
 
-The website uses web-sized copies of the Animal Defense app icon from `../d3/Assets/Settings/AnimalDefense_AppIcon.png` and the Goofy Chicken, Moonlight Wolf, and Yuzu Bath Capybara illustrations from `../d3/Assets/Sprites/Boot/`. The roster, story, and challenge details come from `../d3/Docs/Gameplay/`. Game assets remain subject to their original licenses; do not redistribute them as standalone asset packs.
+The website uses web-sized copies of the Animal Defense app icon, English title art, daytime orchard, and opening characters from `../d3/Assets/Settings/` and `../d3/Assets/Sprites/Boot/`. The gameplay section uses in-game portraits from `../d3/Assets/Sprites/Units/` and arena artwork from `../d3/Assets/Sprites/Environment/`. The roster, story, and challenge details come from `../d3/Docs/Gameplay/`. Game assets remain subject to their original licenses.
 
 The website has no external font requests, analytics, forms, or runtime dependencies. All content and the email contact link work without JavaScript.
