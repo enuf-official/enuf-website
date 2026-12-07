@@ -1,6 +1,6 @@
 # enuf
 
-The English company website for **enuf**, a mobile game studio. It introduces the studio and its first game, **Animal Defense**, which is in development. The footer’s contact button opens an email to **support@enuf.cloud**.
+The English company website for **enuf**, a mobile game studio. It introduces the studio and its first game, **Animal Defense**, a mobile merge defense game in development for iOS and Android. The footer’s contact button opens an email to **support@enuf.cloud**.
 
 ## Local development
 
@@ -42,6 +42,6 @@ Publishing directly from `main / (root)` renders the README because the actual h
 - `.openai/hosting.json`: Sites identity and static output configuration.
 - `.github/workflows/deploy-pages.yml`: Build and deploy `dist/` to GitHub Pages.
 
-Game artwork was copied from the existing `../d3` project: the adopted Animal Defense app icon, the fox sprite sheet, and the sheep/chicken thumbnails. The original game project is unchanged. The fox is displayed using CSS sprite framing. Game assets remain subject to their original licenses; do not redistribute them as standalone asset packs.
+The website uses web-sized copies of the Animal Defense app icon from `../d3/Assets/Settings/AnimalDefense_AppIcon.png` and the Goofy Chicken, Moonlight Wolf, and Yuzu Bath Capybara illustrations from `../d3/Assets/Sprites/Boot/`. The roster, story, and challenge details come from `../d3/Docs/Gameplay/`. Game assets remain subject to their original licenses; do not redistribute them as standalone asset packs.
 
 The website has no external font requests, analytics, forms, or runtime dependencies. All content and the email contact link work without JavaScript.
