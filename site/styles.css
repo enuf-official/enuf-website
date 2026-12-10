@@ -111,6 +111,9 @@ h1 > span { color: var(--orange); }
 .footer-bottom .wordmark { font-size: 31px; letter-spacing: -2.8px; }
 .footer-bottom .logo-dot { width: 6px; height: 6px; margin-left: 4px; }
 .footer-tagline { color: var(--muted); font-size: 9px; }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: .75rem; }
+.footer-legal a { text-decoration: underline; text-underline-offset: .2em; }
+.footer-legal a:hover { color: var(--ink); }
 .footer-bottom > small { margin-left: auto; color: var(--muted); font-size: 9px; }
 
 @media (min-width: 1500px) {
@@ -184,7 +187,8 @@ h1 > span { color: var(--orange); }
   .contact-button { display: inline-flex; gap: 49px; margin-top: 27px; padding: 20px 25px; }
   .contact-button > span:first-child { font-size: 15px; }
   .contact-button small { font-size: 11px; }
-  .footer-bottom { gap: 18px; padding-top: 21px; }
+  .footer-bottom { flex-wrap: wrap; gap: 14px 18px; padding-top: 21px; }
+  .footer-legal { order: 1; width: 100%; }
   .footer-tagline { font-size: 8px; }
   .footer-bottom > small { font-size: 9px; }
 }
