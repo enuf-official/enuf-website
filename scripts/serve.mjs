@@ -24,12 +24,16 @@ const server = createServer(async (request, response) => {
   }
   try {
     const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
-    const file = resolve(root, `.${pathname === "/" ? "/index.html" : pathname}`);
+    let file = resolve(root, `.${pathname === "/" ? "/index.html" : pathname}`);
     if (!file.startsWith(root.endsWith(sep) ? root : `${root}${sep}`)) {
       response.writeHead(403).end("Forbidden");
       return;
     }
-    const info = await stat(file);
+    let info = await stat(file);
+    if (info.isDirectory()) {
+      file = resolve(file, "index.html");
+      info = await stat(file);
+    }
     if (!info.isFile()) throw Object.assign(new Error("Not a file"), { code: "ENOENT" });
     response.writeHead(200, {
       "Content-Type": types[extname(file)] || "application/octet-stream",
