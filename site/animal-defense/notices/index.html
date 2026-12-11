@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f7f0" />
+    <meta name="robots" content="noindex" />
+    <title>Notices | Animal Defense</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/animal-defense-notices/notices.css" />
+    <script type="module" src="/assets/animal-defense-notices/notices.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-content">
+        <div class="brand">
+          <span class="brand-icon"><img src="/assets/chicken.png" width="365" height="480" alt="" /></span>
+          <span class="brand-name">ANIMAL <span>DEFENSE</span></span>
+        </div>
+        <a class="support-link" href="mailto:support@enuf.cloud">Support <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <span class="hero-icon"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-megaphone" /></svg></span>
+          <h1 id="page-title">Notices</h1>
+          <p>Updates, events, and news from the forest.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="art-glow"></span>
+          <span class="hill hill-back"></span>
+          <span class="hill hill-front"></span>
+          <span class="spark sparkle-one"></span>
+          <span class="spark sparkle-two"></span>
+          <span class="spark sparkle-three"></span>
+          <span class="art-dot dot-one"></span>
+          <span class="art-dot dot-two"></span>
+          <span class="art-dot dot-three"></span>
+          <img class="hero-chicken" src="/assets/chicken.png" width="365" height="480" alt="" />
+          <img class="hero-capybara" src="/assets/capybara.png" width="480" height="480" alt="" />
+        </div>
+      </section>
+
+      <section class="notices" aria-labelledby="list-title">
+        <div class="filters" role="group" aria-label="Notice categories">
+          <button class="filter" type="button" data-category="all" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-grid" /></svg>All</button>
+          <button class="filter" type="button" data-category="update" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-update" /></svg>Updates</button>
+          <button class="filter" type="button" data-category="event" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-gift" /></svg>Events</button>
+          <button class="filter" type="button" data-category="maintenance" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-maintenance" /></svg>Maintenance</button>
+        </div>
+        <div class="list-heading">
+          <h2 id="list-title">Latest notices</h2>
+          <p id="notice-count" role="status"></p>
+        </div>
+        <ul class="notice-list" id="notice-list"></ul>
+        <noscript><p class="empty-message">Enable JavaScript to view notices.</p></noscript>
+      </section>
+    </main>
+
+    <footer class="shell footer">
+      <small>© 2026 enuf</small>
+      <small>These notices are examples.</small>
+    </footer>
+
+    <dialog id="notice-dialog" class="notice-dialog" aria-labelledby="detail-title">
+      <form class="dialog-bar" method="dialog">
+        <button class="icon-button" type="submit" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-close" /></svg></button>
+      </form>
+      <article class="detail">
+        <div class="detail-meta"><span class="badge" id="detail-category"></span><time id="detail-date"></time></div>
+        <h2 id="detail-title" tabindex="-1" autofocus></h2>
+        <div id="detail-body" class="detail-body"></div>
+      </article>
+    </dialog>
+
+    <template id="notice-template">
+      <li>
+        <button type="button" class="notice-row">
+          <span class="notice-icon" aria-hidden="true"><svg class="icon"><use /></svg></span>
+          <span class="notice-copy">
+            <span class="notice-labels"><span class="badge"></span><span class="pinned-label" hidden><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-pin" /></svg>Pinned</span></span>
+            <span class="notice-title"></span>
+          </span>
+          <time class="notice-date"></time>
+          <svg class="icon row-arrow" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-chevron" /></svg>
+        </button>
+      </li>
+    </template>
+  </body>
+</html>
