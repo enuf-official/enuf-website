@@ -1,5 +1,7 @@
 import { categories, notices } from "./notice-data.js";
 
+const locale = document.documentElement.lang;
+const englishDate = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
 const filters = document.querySelector(".filters");
 const list = document.querySelector("#notice-list");
 const count = document.querySelector("#notice-count");
@@ -16,7 +18,7 @@ const orderedNotices = [...notices].sort((first, second) =>
 
 function setDate(element, date) {
   element.dateTime = date;
-  element.textContent = date.replaceAll("-", ".");
+  element.textContent = locale === "ko" ? date.replaceAll("-", ".") : englishDate.format(new Date(date));
 }
 
 function renderNotices(category) {
@@ -28,20 +30,22 @@ function renderNotices(category) {
     button.dataset.noticeId = notice.id;
     button.dataset.category = notice.category;
     button.classList.toggle("is-pinned", Boolean(notice.pinned));
-    row.querySelector(".notice-icon use").setAttribute("href", `#icon-${notice.pinned ? "pin" : type.icon}`);
-    row.querySelector(".badge").textContent = type.label;
+    const icon = notice.pinned ? "pin" : type.icon;
+    row.querySelector(".notice-icon use").setAttribute("href", `/assets/animal-defense-notices/icons.svg#icon-${icon}`);
+    row.querySelector(".badge").textContent = type.label[locale];
     row.querySelector(".pinned-label").hidden = !notice.pinned;
-    row.querySelector(".notice-title").textContent = notice.title;
+    row.querySelector(".notice-title").textContent = notice[locale].title;
     setDate(row.querySelector("time"), notice.date);
     return row;
   });
 
   list.replaceChildren(...rows);
-  count.textContent = `총 ${matching.length}건`;
+  const total = matching.length;
+  count.textContent = locale === "ko" ? `총 ${total}건` : `${total} ${total === 1 ? "notice" : "notices"}`;
   if (matching.length === 0) {
     const empty = document.createElement("li");
     empty.className = "empty-message";
-    empty.textContent = "이 분류에 등록된 공지가 없습니다.";
+    empty.textContent = locale === "ko" ? "이 분류에 등록된 공지가 없습니다." : "There are no notices in this category.";
     list.append(empty);
   }
 }
@@ -60,11 +64,12 @@ list.addEventListener("click", (event) => {
   if (!row) return;
 
   const notice = noticeById.get(row.dataset.noticeId);
+  const { title, body } = notice[locale];
   detailCategory.dataset.category = notice.category;
-  detailCategory.textContent = categories[notice.category].label;
+  detailCategory.textContent = categories[notice.category].label[locale];
   setDate(detailDate, notice.date);
-  detailTitle.textContent = notice.title;
-  detailBody.replaceChildren(...notice.body.map((text) => {
+  detailTitle.textContent = title;
+  detailBody.replaceChildren(...body.map((text) => {
     const paragraph = document.createElement("p");
     paragraph.textContent = text;
     return paragraph;

@@ -7,34 +7,10 @@
     <meta name="robots" content="noindex" />
     <title>공지사항 | Animal Defense</title>
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./notices.css" />
-    <script type="module" src="./notices.js"></script>
+    <link rel="stylesheet" href="/assets/animal-defense-notices/notices.css" />
+    <script type="module" src="/assets/animal-defense-notices/notices.js"></script>
   </head>
   <body>
-    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <symbol id="icon-megaphone" viewBox="0 0 24 24">
-        <path d="m4 10 5-1 10-5v15l-10-4H4a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2Zm5-1v6m-4 0 1.4 5H10l-1.4-5M22 9v5" />
-      </symbol>
-      <symbol id="icon-grid" viewBox="0 0 24 24">
-        <rect x="3.5" y="3.5" width="6" height="6" rx="1" /><rect x="14.5" y="3.5" width="6" height="6" rx="1" />
-        <rect x="3.5" y="14.5" width="6" height="6" rx="1" /><rect x="14.5" y="14.5" width="6" height="6" rx="1" />
-      </symbol>
-      <symbol id="icon-update" viewBox="0 0 24 24">
-        <path d="M4 11a8 8 0 0 1 13.6-5.7L21 9m0-5v5h-5m4 4a8 8 0 0 1-13.6 5.7L3 15m0 5v-5h5" />
-      </symbol>
-      <symbol id="icon-gift" viewBox="0 0 24 24">
-        <rect x="3" y="8" width="18" height="4" rx="1" /><path d="M5 12v8h14v-8M12 8v12m0-12H8a2.5 2.5 0 1 1 2.3-3.5L12 8Zm0 0h4a2.5 2.5 0 1 0-2.3-3.5L12 8Z" />
-      </symbol>
-      <symbol id="icon-maintenance" viewBox="0 0 24 24">
-        <path d="M14.7 6.3 17 8.6l4-4a6 6 0 0 1-7.8 7.8l-6.6 7.1a2.2 2.2 0 0 1-3.1-3.1l7.1-6.6a6 6 0 0 1 7.8-7.8l-3.7 3.7Z" />
-      </symbol>
-      <symbol id="icon-pin" viewBox="0 0 24 24">
-        <path d="m18 3 3 3-3 2-2 5 .5 3-2 2L6 9.5l2-2 3 .5 5-2 2-3ZM10 14l-6 6" />
-      </symbol>
-      <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
-      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
-    </svg>
-
     <header class="site-header">
       <div class="shell header-content">
         <div class="brand">
@@ -48,7 +24,7 @@
     <main class="shell">
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
-          <span class="hero-icon"><svg class="icon" aria-hidden="true"><use href="#icon-megaphone" /></svg></span>
+          <span class="hero-icon"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-megaphone" /></svg></span>
           <h1 id="page-title">공지사항</h1>
           <p>숲속 수호대의 새로운 소식을 확인하세요.</p>
         </div>
@@ -69,10 +45,10 @@
 
       <section class="notices" aria-labelledby="list-title">
         <div class="filters" role="group" aria-label="공지 분류">
-          <button class="filter" type="button" data-category="all" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-grid" /></svg>전체</button>
-          <button class="filter" type="button" data-category="update" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-update" /></svg>업데이트</button>
-          <button class="filter" type="button" data-category="event" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-gift" /></svg>이벤트</button>
-          <button class="filter" type="button" data-category="maintenance" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-maintenance" /></svg>점검</button>
+          <button class="filter" type="button" data-category="all" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-grid" /></svg>전체</button>
+          <button class="filter" type="button" data-category="update" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-update" /></svg>업데이트</button>
+          <button class="filter" type="button" data-category="event" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-gift" /></svg>이벤트</button>
+          <button class="filter" type="button" data-category="maintenance" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-maintenance" /></svg>점검</button>
         </div>
         <div class="list-heading">
           <h2 id="list-title">공지 목록</h2>
@@ -90,7 +66,7 @@
 
     <dialog id="notice-dialog" class="notice-dialog" aria-labelledby="detail-title">
       <form class="dialog-bar" method="dialog">
-        <button class="icon-button" type="submit" aria-label="닫기"><svg class="icon" aria-hidden="true"><use href="#icon-close" /></svg></button>
+        <button class="icon-button" type="submit" aria-label="닫기"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-close" /></svg></button>
       </form>
       <article class="detail">
         <div class="detail-meta"><span class="badge" id="detail-category"></span><time id="detail-date"></time></div>
@@ -104,11 +80,11 @@
         <button type="button" class="notice-row">
           <span class="notice-icon" aria-hidden="true"><svg class="icon"><use /></svg></span>
           <span class="notice-copy">
-            <span class="notice-labels"><span class="badge"></span><span class="pinned-label" hidden><svg class="icon" aria-hidden="true"><use href="#icon-pin" /></svg>고정</span></span>
+            <span class="notice-labels"><span class="badge"></span><span class="pinned-label" hidden><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-pin" /></svg>고정</span></span>
             <span class="notice-title"></span>
           </span>
           <time class="notice-date"></time>
-          <svg class="icon row-arrow" aria-hidden="true"><use href="#icon-chevron" /></svg>
+          <svg class="icon row-arrow" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-chevron" /></svg>
         </button>
       </li>
     </template>

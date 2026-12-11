@@ -28,7 +28,6 @@ button { font: inherit; color: inherit; }
 button:focus-visible, a:focus-visible { outline: 2px solid #2b7044; outline-offset: 3px; }
 h1, h2, p { margin: 0; }
 img { display: block; }
-.icon-library { position: absolute; width: 0; height: 0; pointer-events: none; }
 
 .icon {
   display: block;
@@ -331,6 +330,10 @@ html:has(.notice-dialog[open]) { overflow: hidden; }
   .notice-date { grid-column: 2; font-size: .75rem; }
   .row-arrow { grid-column: 3; grid-row: 1 / span 2; width: 15px; height: 15px; }
   .detail { padding: 0 19px 23px; }
+}
+
+@media (max-width: 375px) {
+  html[lang="en"] .filter .icon { display: none; }
 }
 
 @media (max-width: 350px) {
