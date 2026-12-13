@@ -71,7 +71,12 @@ list.addEventListener("click", (event) => {
   detailTitle.textContent = title;
   detailBody.replaceChildren(...body.map((text) => {
     const paragraph = document.createElement("p");
-    paragraph.textContent = text;
+    text.split(/\*\*([^*]+)\*\*/g).forEach((part, index) => {
+      if (index % 2 === 0) return paragraph.append(part);
+      const strong = document.createElement("strong");
+      strong.textContent = part;
+      paragraph.append(strong);
+    });
     return paragraph;
   }));
   dialog.showModal();
