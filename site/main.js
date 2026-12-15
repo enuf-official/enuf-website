@@ -1,5 +1,5 @@
 const year = document.getElementById("year");
-if (year) year.textContent = String(new Date().getFullYear());
+if (year) year.textContent = String(new Date().getUTCFullYear());
 
 // Keep the short navigation in sync with the section being read.
 if ("IntersectionObserver" in window) {

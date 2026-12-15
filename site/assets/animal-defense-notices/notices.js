@@ -18,7 +18,8 @@ const orderedNotices = [...notices].sort((first, second) =>
 
 function setDate(element, date) {
   element.dateTime = date;
-  element.textContent = locale === "ko" ? date.replaceAll("-", ".") : englishDate.format(new Date(date));
+  const formatted = locale === "ko" ? date.replaceAll("-", ".") : englishDate.format(new Date(date));
+  element.textContent = `${formatted} UTC`;
 }
 
 function renderNotices(category) {

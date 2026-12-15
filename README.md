@@ -39,7 +39,7 @@ Publishing directly from `main / (root)` renders the README because the actual h
 - `site/animal-defense/index.html` and `site/ko/animal-defense/index.html`: English and Korean app details. Both use `site/animal-defense/game.css`. Keep descriptions independent of roster size and story length.
 - `site/styles.css`: Responsive layout, locally hosted font, and reduced motion support.
 - `site/main.js`: Copyright year and current navigation state.
-- `site/assets/animal-defense-notices/notice-data.js`: Shared Korean and English notices for the website and in-game web view. Keep both translations together and check game rules against `../d3/Docs/Gameplay/` and language options against `../d3/Docs/Development/Localization.md`.
+- `site/assets/animal-defense-notices/notice-data.js`: Shared Korean and English notices for the website and in-game web view. Use UTC for publication dates (`YYYY-MM-DD`) and all deadlines in both languages. Keep both translations together and check game rules against `../d3/Docs/Gameplay/` and language options against `../d3/Docs/Development/Localization.md`.
 - `site/assets/`: Game artwork and the Manrope font, with its OFL license.
 - `.openai/hosting.json`: Sites identity and static output configuration.
 - `.github/workflows/deploy-pages.yml`: Build and deploy `dist/` to GitHub Pages.
