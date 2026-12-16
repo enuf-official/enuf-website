@@ -7,6 +7,7 @@
 .eyebrow { font-size: .75rem; letter-spacing: .05em; margin-bottom: 16px; }
 h1 { font-size: clamp(40px, 5.5vw, 78px); line-height: 1.15; }
 h1:lang(ko) { font-size: clamp(36px, 5.1vw, 72px); }
+.store-link { margin-top: 24px; }
 .overview h2, h3 { font-size: clamp(1.2rem, 1.7vw, 1.5rem); letter-spacing: -.035em; line-height: 1.3; }
 h2 + p, h3 + p, dd { color: #5c6055; font-size: 1rem; line-height: 1.7; }
 h2 + p, h3 + p { margin-top: 12px; }

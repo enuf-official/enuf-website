@@ -51,6 +51,7 @@ h1 > span { color: var(--orange); }
 .text-link { display: inline-flex; align-items: center; gap: 18px; margin-top: 31px; padding-bottom: 6px; border-bottom: 1px solid currentColor; font-size: 12px; font-weight: 750; }
 .link-arrow { font-size: 20px; line-height: 1; transition: transform .2s; }
 .text-link:hover .link-arrow { transform: translate(3px, -3px); }
+.store-link { display: block; width: fit-content; }
 .hero-bottom { position: absolute; bottom: 28px; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 10px; letter-spacing: .035em; }
 .hero-bottom a { width: 40px; height: 40px; border: 1px solid var(--rule); border-radius: 50%; display: grid; place-items: center; transition: background .2s; }
 .hero-bottom a:hover { background: #eeeee5; }
@@ -89,6 +90,8 @@ h1 > span { color: var(--orange); }
 .game-tagline { margin-top: 22px; font-size: 17px; letter-spacing: -.02em; font-weight: 600; }
 .game-description { max-width: 365px; margin-top: 13px; color: #bfc2b7; font-size: 1rem; line-height: 1.7; }
 .game-platforms { margin-top: 23px; font-size: .875rem; color: #d9e8b9; font-weight: 650; }
+.game-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; margin-top: 24px; }
+.game-actions .text-link { margin-top: 0; }
 .game-art { padding-block: 22px; min-width: 0; }
 .game-art-frame { transform: rotate(6deg); border-radius: 28px; overflow: hidden; box-shadow: 14px 19px 0 #1b2018; }
 .game-art img { width: 100%; aspect-ratio: 1; object-fit: cover; }
@@ -199,6 +202,7 @@ h1 > span { color: var(--orange); }
   .site-header nav { gap: 15px; font-size: 10px; }
   .hero-description { max-width: 280px; }
   .game-panel { padding-inline: 22px; }
+  .status { font-size: .75rem; }
   .game-copy h3 { font-size: 50px; }
   .footer-tagline { display: none; }
 }
