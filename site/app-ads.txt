@@ -232,3 +232,6 @@ videoheroes.tv, 212550, RESELLER, 064bc410192443d8
 xandr.com, 13923, RESELLER
 xandr.com, 16856, RESELLER
 zmaticoo.com, 5135703, RESELLER
+
+# Google AdMob
+google.com, pub-5564414291437104, DIRECT, f08c47fec0942fa0
