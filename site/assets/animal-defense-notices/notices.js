@@ -60,6 +60,42 @@ filters.addEventListener("click", (event) => {
   renderNotices(selected.dataset.category);
 });
 
+function textElement(tag, text) {
+  const element = document.createElement(tag);
+  text.split(/\*\*([^*]+)\*\*/g).forEach((part, index) => {
+    if (index % 2 === 0) return element.append(part);
+    const strong = document.createElement("strong");
+    strong.textContent = part;
+    element.append(strong);
+  });
+  return element;
+}
+
+function renderBlock(block) {
+  if (typeof block === "string") return textElement("p", block);
+  if (block.heading) return textElement("h3", block.heading);
+  if (block.items) {
+    const list = document.createElement("ul");
+    list.append(...block.items.map((item) => textElement("li", item)));
+    return list;
+  }
+
+  const table = document.createElement("table");
+  table.createCaption().textContent = block.caption;
+  const header = table.createTHead().insertRow();
+  for (const column of block.columns) {
+    const cell = textElement("th", column);
+    cell.scope = "col";
+    header.append(cell);
+  }
+  const body = table.createTBody();
+  for (const cells of block.rows) {
+    const row = body.insertRow();
+    for (const value of cells) row.insertCell().textContent = value;
+  }
+  return table;
+}
+
 list.addEventListener("click", (event) => {
   const row = event.target.closest("[data-notice-id]");
   if (!row) return;
@@ -70,16 +106,7 @@ list.addEventListener("click", (event) => {
   detailCategory.textContent = categories[notice.category].label[locale];
   setDate(detailDate, notice.date);
   detailTitle.textContent = title;
-  detailBody.replaceChildren(...body.map((text) => {
-    const paragraph = document.createElement("p");
-    text.split(/\*\*([^*]+)\*\*/g).forEach((part, index) => {
-      if (index % 2 === 0) return paragraph.append(part);
-      const strong = document.createElement("strong");
-      strong.textContent = part;
-      paragraph.append(strong);
-    });
-    return paragraph;
-  }));
+  detailBody.replaceChildren(...body.map(renderBlock));
   dialog.showModal();
   detailTitle.focus();
   dialog.scrollTop = 0;

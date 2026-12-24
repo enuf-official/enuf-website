@@ -293,6 +293,14 @@ html:has(.notice-dialog[open]) { overflow: hidden; }
 .detail { padding: 0 30px 32px; }
 .detail h2 { margin-top: 13px; outline: none; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.25; letter-spacing: -.04em; word-break: keep-all; overflow-wrap: anywhere; }
 .detail-body { display: grid; gap: 14px; margin-top: 19px; padding-top: 18px; border-top: 1px solid var(--line); color: #405046; line-height: 1.72; word-break: keep-all; overflow-wrap: anywhere; }
+.detail-body h3 { margin: 12px 0 0; padding-top: 20px; border-top: 1px solid var(--line); color: var(--forest); font-size: 1.15rem; line-height: 1.4; }
+.detail-body ul { margin: 0; padding-left: 1.25em; }
+.detail-body li + li { margin-top: 8px; }
+.detail-body table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9375rem; }
+.detail-body caption { padding-bottom: 8px; color: var(--ink); font-weight: 700; text-align: left; }
+.detail-body th, .detail-body td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.detail-body th { color: var(--forest); background: #edf4eb; }
+.detail-body tr > :last-child { text-align: right; white-space: nowrap; font-weight: 700; }
 
 @media (max-width: 640px) {
   .shell {
