@@ -77,7 +77,10 @@
 
     <dialog id="notice-dialog" class="notice-dialog" aria-labelledby="detail-title">
       <form class="dialog-bar" method="dialog">
-        <button type="button" class="copy-link" aria-live="polite">Copy link</button>
+        <button class="icon-button copy-link" type="button" aria-label="Copy link" title="Copy link">
+          <svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-link" /></svg>
+        </button>
+        <span class="copy-status" role="status"></span>
         <button class="icon-button" type="submit" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-close" /></svg></button>
       </form>
       <article class="detail">

@@ -9,14 +9,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="공지사항 | 동물이 동물동물" />
     <meta property="og:description" content="동물이 동물동물의 업데이트, 이벤트, 점검 소식을 확인하세요." />
-    <meta property="og:image" content="https://enuf.cloud/assets/animal-defense/share.jpg" />
+    <meta property="og:image" content="https://enuf.cloud/assets/animal-defense/share-ko.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="파란 하늘 아래 Animal Defense 로고를 둘러싼 엉뚱한 닭과 동물 친구들" />
+    <meta property="og:image:alt" content="파란 하늘 아래 ‘동물이 동물동물’ 로고를 둘러싼 엉뚱한 닭과 동물 친구들" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://enuf.cloud/assets/animal-defense/share.jpg" />
-    <meta name="twitter:image:alt" content="파란 하늘 아래 Animal Defense 로고를 둘러싼 엉뚱한 닭과 동물 친구들" />
+    <meta name="twitter:image" content="https://enuf.cloud/assets/animal-defense/share-ko.jpg" />
+    <meta name="twitter:image:alt" content="파란 하늘 아래 ‘동물이 동물동물’ 로고를 둘러싼 엉뚱한 닭과 동물 친구들" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/assets/animal-defense-notices/notices.css" />
     <script type="module" src="/assets/animal-defense-notices/notices.js"></script>
@@ -77,7 +77,10 @@
 
     <dialog id="notice-dialog" class="notice-dialog" aria-labelledby="detail-title">
       <form class="dialog-bar" method="dialog">
-        <button type="button" class="copy-link" aria-live="polite">링크 복사</button>
+        <button class="icon-button copy-link" type="button" aria-label="링크 복사" title="링크 복사">
+          <svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-link" /></svg>
+        </button>
+        <span class="copy-status" role="status"></span>
         <button class="icon-button" type="submit" aria-label="닫기"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-close" /></svg></button>
       </form>
       <article class="detail">

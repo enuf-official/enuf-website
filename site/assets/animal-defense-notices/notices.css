@@ -290,10 +290,10 @@ img { display: block; }
 .notice-dialog::backdrop { background: #17291dc2; }
 html:has(.notice-dialog[open]) { overflow: hidden; }
 .dialog-bar { position: sticky; z-index: 1; top: 0; display: flex; justify-content: flex-end; gap: 10px; margin: 0; padding: 12px 14px 0; background: #fcfdf9; }
-.copy-link { padding: 0 14px; border: 0; border-radius: 12px; color: var(--forest); background: #edf4eb; font-size: .875rem; font-weight: 700; cursor: pointer; }
-.copy-link:hover { background: #e0eddb; }
 .icon-button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; }
 .icon-button:hover { background: #edf3e8; }
+.copy-link.is-copied { background: var(--forest); border-color: var(--forest); color: white; }
+.copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .detail { padding: 0 30px 32px; }
 .detail h2 { margin-top: 13px; outline: none; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.25; letter-spacing: -.04em; word-break: keep-all; overflow-wrap: anywhere; }
 .detail-body { display: grid; gap: 14px; margin-top: 19px; padding-top: 18px; border-top: 1px solid var(--line); color: #405046; line-height: 1.72; word-break: keep-all; overflow-wrap: anywhere; }

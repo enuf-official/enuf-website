@@ -8,7 +8,9 @@ const count = document.querySelector("#notice-count");
 const template = document.querySelector("#notice-template");
 const dialog = document.querySelector("#notice-dialog");
 const copyLink = dialog.querySelector(".copy-link");
-const copyLabel = copyLink.textContent;
+const copyLabel = copyLink.getAttribute("aria-label");
+const copyIcon = copyLink.querySelector("use");
+const copyStatus = dialog.querySelector(".copy-status");
 const listTitle = document.title;
 const detailCategory = document.querySelector("#detail-category");
 const detailDate = document.querySelector("#detail-date");
@@ -123,7 +125,7 @@ function syncNotice() {
   const { title, body } = notice[locale];
   document.title = `${title} | ${listTitle}`;
   copyLink.dataset.url = noticeUrl(notice.id);
-  copyLink.textContent = copyLabel;
+  setCopied(false);
   detailCategory.dataset.category = notice.category;
   detailCategory.textContent = categories[notice.category].label[locale];
   setDate(detailDate, notice.date);
@@ -153,13 +155,19 @@ dialog.addEventListener("close", () => {
 });
 
 let copyTimer;
+function setCopied(copied) {
+  clearTimeout(copyTimer);
+  copyLink.classList.toggle("is-copied", copied);
+  copyIcon.setAttribute("href", `/assets/animal-defense-notices/icons.svg#icon-${copied ? "check" : "link"}`);
+  copyStatus.textContent = copied ? (locale === "ko" ? "복사 완료" : "Link copied!") : "";
+  if (copied) copyTimer = setTimeout(() => setCopied(false), 2000);
+}
+
 copyLink.addEventListener("click", async () => {
   const url = copyLink.dataset.url;
   try {
     await navigator.clipboard.writeText(url);
-    copyLink.textContent = locale === "ko" ? "복사 완료" : "Copied!";
-    clearTimeout(copyTimer);
-    copyTimer = setTimeout(() => { copyLink.textContent = copyLabel; }, 2000);
+    if (dialog.open && copyLink.dataset.url === url) setCopied(true);
   } catch {
     window.prompt(copyLabel, url);
   }
