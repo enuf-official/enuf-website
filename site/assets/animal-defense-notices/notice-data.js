@@ -4,9 +4,10 @@ export const categories = {
   maintenance: { label: { ko: "점검", en: "Maintenance" }, icon: "maintenance" }
 };
 
+// Prepend new notices with the next permanent ID. Never renumber or reuse published IDs.
 export const notices = [
   {
-    id: "update-27-5",
+    id: 2,
     category: "update",
     date: "2026-12-24",
     ko: {
@@ -105,7 +106,7 @@ export const notices = [
     }
   },
   {
-    id: "grand-opening",
+    id: 1,
     category: "event",
     pinned: true,
     date: "2026-12-15",

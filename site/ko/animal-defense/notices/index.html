@@ -66,6 +66,7 @@
 
     <dialog id="notice-dialog" class="notice-dialog" aria-labelledby="detail-title">
       <form class="dialog-bar" method="dialog">
+        <button type="button" class="copy-link" aria-live="polite">링크 복사</button>
         <button class="icon-button" type="submit" aria-label="닫기"><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-close" /></svg></button>
       </form>
       <article class="detail">
@@ -77,7 +78,7 @@
 
     <template id="notice-template">
       <li>
-        <button type="button" class="notice-row">
+        <a class="notice-row" aria-haspopup="dialog">
           <span class="notice-icon" aria-hidden="true"><svg class="icon"><use /></svg></span>
           <span class="notice-copy">
             <span class="notice-labels"><span class="badge"></span><span class="pinned-label" hidden><svg class="icon" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-pin" /></svg>고정</span></span>
@@ -85,7 +86,7 @@
           </span>
           <time class="notice-date"></time>
           <svg class="icon row-arrow" aria-hidden="true"><use href="/assets/animal-defense-notices/icons.svg#icon-chevron" /></svg>
-        </button>
+        </a>
       </li>
     </template>
   </body>

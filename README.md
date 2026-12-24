@@ -16,7 +16,11 @@ Open [localhost:4173](http://localhost:4173/). Edit files in [site/](site/) and 
 
 The website and in-game web view share [notice-data.js](site/assets/animal-defense-notices/notice-data.js). Keep the English and Korean versions together in each entry. Use UTC for publication dates (`YYYY-MM-DD`) and include the UTC time for deadlines in both languages.
 
-Check the notice list, filters, and detail dialog in both languages with JavaScript enabled.
+Prepend each new notice with an integer `id` one higher than the last issued ID. Both languages share that ID. Never change or reuse a published ID, even after removing a notice. The build checks that IDs are positive and strictly descending in the source file.
+
+Use **Copy link** in the detail dialog to share a notice in [English](https://enuf.cloud/animal-defense/notices/?id=2) or [Korean](https://enuf.cloud/ko/animal-defense/notices/?id=2).
+
+Check the notice list, filters, direct links, and detail dialog in both languages with JavaScript enabled.
 
 ## Build and deploy
 

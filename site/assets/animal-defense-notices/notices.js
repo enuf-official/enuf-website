@@ -7,11 +7,14 @@ const list = document.querySelector("#notice-list");
 const count = document.querySelector("#notice-count");
 const template = document.querySelector("#notice-template");
 const dialog = document.querySelector("#notice-dialog");
+const copyLink = dialog.querySelector(".copy-link");
+const copyLabel = copyLink.textContent;
+const listTitle = document.title;
 const detailCategory = document.querySelector("#detail-category");
 const detailDate = document.querySelector("#detail-date");
 const detailTitle = document.querySelector("#detail-title");
 const detailBody = document.querySelector("#detail-body");
-const noticeById = new Map(notices.map((notice) => [notice.id, notice]));
+const noticeById = new Map(notices.map((notice) => [String(notice.id), notice]));
 const orderedNotices = [...notices].sort((first, second) =>
   Number(Boolean(second.pinned)) - Number(Boolean(first.pinned)) || second.date.localeCompare(first.date)
 );
@@ -22,15 +25,22 @@ function setDate(element, date) {
   element.textContent = `${formatted} UTC`;
 }
 
+function noticeUrl(id) {
+  const url = new URL(location.pathname, location.origin);
+  url.searchParams.set("id", id);
+  return url.href;
+}
+
 function renderNotices(category) {
   const matching = orderedNotices.filter((notice) => category === "all" || notice.category === category);
   const rows = matching.map((notice) => {
     const row = template.content.cloneNode(true);
-    const button = row.querySelector(".notice-row");
+    const link = row.querySelector(".notice-row");
     const type = categories[notice.category];
-    button.dataset.noticeId = notice.id;
-    button.dataset.category = notice.category;
-    button.classList.toggle("is-pinned", Boolean(notice.pinned));
+    link.href = noticeUrl(notice.id);
+    link.dataset.noticeId = notice.id;
+    link.dataset.category = notice.category;
+    link.classList.toggle("is-pinned", Boolean(notice.pinned));
     const icon = notice.pinned ? "pin" : type.icon;
     row.querySelector(".notice-icon use").setAttribute("href", `/assets/animal-defense-notices/icons.svg#icon-${icon}`);
     row.querySelector(".badge").textContent = type.label[locale];
@@ -96,20 +106,63 @@ function renderBlock(block) {
   return table;
 }
 
-list.addEventListener("click", (event) => {
-  const row = event.target.closest("[data-notice-id]");
-  if (!row) return;
+function showList(url) {
+  if (url.searchParams.has("id")) {
+    url.searchParams.delete("id");
+    history.replaceState(null, "", url);
+  }
+  document.title = listTitle;
+  dialog.close();
+}
 
-  const notice = noticeById.get(row.dataset.noticeId);
+function syncNotice() {
+  const url = new URL(location.href);
+  const notice = noticeById.get(url.searchParams.get("id"));
+  if (!notice) return showList(url);
+
   const { title, body } = notice[locale];
+  document.title = `${title} | ${listTitle}`;
+  copyLink.dataset.url = noticeUrl(notice.id);
+  copyLink.textContent = copyLabel;
   detailCategory.dataset.category = notice.category;
   detailCategory.textContent = categories[notice.category].label[locale];
   setDate(detailDate, notice.date);
   detailTitle.textContent = title;
   detailBody.replaceChildren(...body.map(renderBlock));
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
   detailTitle.focus();
   dialog.scrollTop = 0;
+}
+
+list.addEventListener("click", (event) => {
+  const link = event.target.closest(".notice-row");
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.pushState({ fromNoticeList: true }, "", link.href);
+  syncNotice();
+});
+
+window.addEventListener("popstate", syncNotice);
+
+dialog.addEventListener("close", () => {
+  const url = new URL(location.href);
+  if (dialog.open || !url.searchParams.has("id")) return;
+  // A shared link can be the first page in the tab. Keep its visitor on the list.
+  if (history.state?.fromNoticeList) return history.back();
+  showList(url);
+});
+
+let copyTimer;
+copyLink.addEventListener("click", async () => {
+  const url = copyLink.dataset.url;
+  try {
+    await navigator.clipboard.writeText(url);
+    copyLink.textContent = locale === "ko" ? "복사 완료" : "Copied!";
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyLink.textContent = copyLabel; }, 2000);
+  } catch {
+    window.prompt(copyLabel, url);
+  }
 });
 
 dialog.addEventListener("click", (event) => {
@@ -117,3 +170,4 @@ dialog.addEventListener("click", (event) => {
 });
 
 renderNotices("all");
+syncNotice();

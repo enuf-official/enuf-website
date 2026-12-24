@@ -215,6 +215,8 @@ img { display: block; }
   border-radius: 15px;
   background: var(--surface);
   text-align: left;
+  text-decoration: none;
+  color: inherit;
   cursor: pointer;
 }
 
@@ -287,7 +289,9 @@ img { display: block; }
 
 .notice-dialog::backdrop { background: #17291dc2; }
 html:has(.notice-dialog[open]) { overflow: hidden; }
-.dialog-bar { position: sticky; z-index: 1; top: 0; display: flex; justify-content: flex-end; margin: 0; padding: 12px 14px 0; background: #fcfdf9; }
+.dialog-bar { position: sticky; z-index: 1; top: 0; display: flex; justify-content: flex-end; gap: 10px; margin: 0; padding: 12px 14px 0; background: #fcfdf9; }
+.copy-link { padding: 0 14px; border: 0; border-radius: 12px; color: var(--forest); background: #edf4eb; font-size: .875rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: #e0eddb; }
 .icon-button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; }
 .icon-button:hover { background: #edf3e8; }
 .detail { padding: 0 30px 32px; }
